@@ -1,0 +1,31 @@
+name: Build Android demo APK
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build self-contained preview signed with the generated development key
+        working-directory: android
+        env:
+          NODE_ENV: production
+        run: bash gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nairaflow-android-demo
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
