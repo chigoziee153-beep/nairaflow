@@ -57,6 +57,6 @@ Run `npm test` after each change. The tests in tests/ledger.test.mjs supply the 
 
 A concise introduction after reviewing the implementation:
 
-> NairaFlow is an AI-assisted React Native and TypeScript portfolio project. It simulates wallet transactions locally. I used integer kobo for balances, separated the transaction rules from the screens, and added checks for overspending, duplicate submissions and transfers into savings. My separate JobRadar AI project uses Supabase.
+> NairaFlow is a React Native and TypeScript portfolio project. It simulates wallet transactions locally. I used integer kobo for balances, separated the transaction rules from the screens, and added checks for overspending, duplicate submissions and transfers into savings. My separate JobRadar AI project uses Supabase.
 
 You should be ready to open the code and explain one change you made yourself. Real financial software would need a trusted server to authorize transactions, verify account ownership, handle concurrency, reconcile payments and keep audit records. A client-side store cannot guarantee those properties. This app deliberately avoids real bank, PIN, identity and card data.
