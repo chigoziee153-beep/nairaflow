@@ -1,7 +1,6 @@
 # NairaFlow
 
-An offline naira wallet simulator built with **React Native, Expo and TypeScript**. Created as an AI-assisted portfolio and learning project for Chigozie Emmanuel.
-
+An offline naira wallet simulator built with **React Native, Expo and TypeScript**.
 ![NairaFlow dashboard with wallet, spending and goals](docs/dashboard.png)
 
 <p align="center">
